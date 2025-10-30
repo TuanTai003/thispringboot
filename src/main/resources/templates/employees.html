@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employees</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-4">
+    <h3>User</h3>
+
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+    <form th:action="@{/employees}" th:object="${employee}" method="post" class="mb-4">
+        <input type="hidden" th:field="*{id}"/>
+
+        <div class="form-group">
+            <label>Name</label>
+            <input th:field="*{name}" class="form-control">
+        </div>
+        <div class="form-group">
+            <label>Age</label>
+            <input th:field="*{age}" type="number" class="form-control">
+        </div>
+        <div class="form-group">
+            <label>Salary</label>
+            <input th:field="*{salary}" type="number" step="0.01" class="form-control">
+        </div>
+        <button type="submit" class="btn btn-primary" th:text="${employee.id} != null ? 'Update' : 'Add'">Add</button>
+        <a th:href="@{/employees}" class="btn btn-secondary">Reset</a>
+    </form>
+
+    <form class="form-inline mb-3" th:action="@{/employees}" method="get">
+        <input class="form-control mr-2" name="keyword" th:value="${keyword}" placeholder="Search name">
+        <button class="btn btn-outline-success" type="submit">Search</button>
+        <a th:href="@{/employees}" class="btn btn-link">Clear</a>
+    </form>
+
+    <h5>List of Users</h5>
+    <table class="table table-bordered">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>NAME</th>
+            <th>AGE</th>
+            <th>SALARY</th>
+            <th>ACTION</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="e : ${employees}">
+            <td th:text="${e.id}">1</td>
+            <td th:text="${e.name}">Name</td>
+            <td th:text="${e.age}">30</td>
+            <td th:text="${e.salary}">1000</td>
+            <td>
+                <a th:href="@{'/employees/edit/' + ${e.id}}" class="btn btn-sm btn-success">Edit</a>
+                <a th:href="@{'/employees/delete/' + ${e.id}}"
+                   onclick="return confirm('Delete?')" class="btn btn-sm btn-danger">Remove</a>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(employees)}">
+            <td colspan="5" class="text-center">No data</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
